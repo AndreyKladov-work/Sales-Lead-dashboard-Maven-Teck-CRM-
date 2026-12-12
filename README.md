@@ -1,6 +1,8 @@
 # Описание
-Интерактивный дашборд для руководителя отдела продаж, выполненный в PowerBI, на основе симулированных данных CRM.  
-## Описание структуры данных
+Интерактивный дашборд для руководителя отдела продаж, выполненный в PowerBI, на основе симулированных данных CRM от mavenan alytics.  
+![Демо дашборда](images/dashboard_запись.gif)
+
+## Описание структуры данных:
 |Table|Field|Description|
 |---|---|---|
 |accounts|account|Company name|
@@ -23,8 +25,11 @@
 |sales_pipeline|deal_stage|Sales pipeline stage (Prospecting > Engaging > Won / Lost)|
 |sales_pipeline|engage_date|"Date in which the ""Engaging"" deal stage was initiated"|
 |sales_pipeline|close_date|"Date in which the deal was ""Won"" or ""Lost"""|
-|sales_pipeline|close_value|Revenue from the deal|
-## Метрики
+|sales_pipeline|close_value|Revenue from the deal|  
+## Обработка:
+Данные из CSV-файлов были загружены в PostgreSQL, где прошли первичную обработку: нормализацию, обогащение и реструктуризацию. Объединённый датасет был подвергнут разведочному анализу (EDA) на Python (библиотеки numpy, pandas и ydata-profiling) для изучения структуры столбцов, распределений и корреляций между параметрами.  
+Далее подготовленные таблицы были импортированы в Power BI с помощью серии SQL-запросов. На этом этапе таблица sales_pipeline была преобразована в журнал операций (sales_logs) и дополнительно обогащена. В Power BI были разработаны комплексные DAX-меры (список приведён ниже), на основе которых построен итоговый дашборд.
+## Метрики:
 Win% – «Конверсия» процент выигранных среди всех закрытых сделок.  
   
 Avg SCL – (Average Sales Cycle Length) средняя продолжительность закрытия сделок.  
@@ -39,4 +44,4 @@ SAS – «балльная оценка агентов» (Sales Agent Scorecard)
   
 Avg SAS – «Средняя балльная оценка агентов» (Average Sales Agent Scorecard) метрика эффективности работы менеджеров по продажам и их команд по шкале от 0 до 10 баллов. Метрика рассчитывается как среднее значение результатов SAS его подчинённых.  
 ## Ссвлки:
-1) [Датасет](https://app.mavenanalytics.io/datasets?search=CRM)
+1) [Датасет от mavenan alytics](https://app.mavenanalytics.io/datasets?search=CRM)
